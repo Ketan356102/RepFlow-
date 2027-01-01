@@ -8,11 +8,24 @@ import { PromptTemplate } from "@langchain/core/prompts";
 // 1. Define the state for our LangGraph Agent
 export const AgentState = Annotation.Root({
   profile: Annotation<UserProfile>(),
+
   exerciseCount: Annotation<number>(),
-  pastWorkouts: Annotation<string>({ default: () => "" }),
-  // Data generated during the graph execution
-  retrievedContext: Annotation<string>({ default: () => "" }),
-  finalPlanJson: Annotation<string>({ default: () => "" }),
+
+  pastWorkouts: Annotation<string>({
+    reducer: (_current, update) => update,
+    default: () => "",
+  }),
+
+  // Data generated during graph execution
+  retrievedContext: Annotation<string>({
+    reducer: (_current, update) => update,
+    default: () => "",
+  }),
+
+  finalPlanJson: Annotation<string>({
+    reducer: (_current, update) => update,
+    default: () => "",
+  }),
 });
 
 // 2. Define the Nodes (functions that do the work)

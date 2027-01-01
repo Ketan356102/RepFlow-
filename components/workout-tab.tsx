@@ -140,10 +140,8 @@ export function WorkoutTab({
 
       {/* Header */}
       <div className="flex items-center justify-between">
-        <SectionTag>
+        <SectionTag label="Workout Plan" />
             <DumbbellIcon className="h-4 w-4 mr-2 inline" /> Workout Plan
-        </SectionTag>
-
         <Button
           size="sm"
           variant="outline"

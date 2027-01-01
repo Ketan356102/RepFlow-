@@ -57,26 +57,28 @@ Output ONLY valid JSON.`;
 }
 
 export async function generateWithGemini(prompt: string): Promise<string> {
-  const apiKey = process.env.GOOGLE_API_KEY
-  if (!apiKey) throw new Error("Missing GOOGLE_API_KEY")
+  if (!process.env.GOOGLE_API_KEY) throw new Error("Missing GOOGLE_API_KEY")
 
   const llm = new ChatGoogleGenerativeAI({
     model: "gemini-3.5-flash-lite",
     temperature: 0.2,
-    maxOutputTokens: 8192,
+    maxOutputTokens: 32768,
+    json: true,
   });
 
   const response = await llm.invoke(prompt);
-  let text = response.content as string;
-  
-  // Clean up markdown block if present
-  if (text.startsWith("```json")) {
-    text = text.replace(/```json\n?/, "").replace(/```$/, "");
-  } else if (text.startsWith("```")) {
-    text = text.replace(/```\n?/, "").replace(/```$/, "");
+  const finishReason = response.response_metadata?.finishReason;
+  console.log("Gemini finish reason:", finishReason);
+
+  if (finishReason === "MAX_TOKENS") {
+    throw new Error("Gemini reply was cut off");
   }
-  
-  return text;
+
+  // Remove markdown fences if present
+  return response.text
+    .trim()
+    .replace(/^```(?:json)?\s*/, "")
+    .replace(/\s*```$/, "");
 }
 
 export async function generateWithPollinations(prompt: string): Promise<string> {

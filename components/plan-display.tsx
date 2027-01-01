@@ -14,7 +14,6 @@ import {
   CheckIcon,
   QuoteIcon,
 } from "@/components/icons";
-import { PlanHeader } from "./plan-header";
 import { MealModal } from "@/components/meal-model";
 import { ExerciseModal } from "@/components/exercise-model";
 import { WorkoutTab } from "@/components/workout-tab";

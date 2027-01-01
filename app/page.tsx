@@ -456,7 +456,7 @@ export default function LandingPage() {
                 start today.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-                <Button asChild size="lg" variant='accent'>
+                <Button asChild size="lg" variant='default'>
                   <Link href="/register">
                     Start free <ArrowRight className="h-4 w-4" />
                   </Link>

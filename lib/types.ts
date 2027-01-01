@@ -30,6 +30,7 @@ export interface Exercise {
   videoUrl?: string
   substitutions?: string[]
   notes?: string
+equipment?: string[]
 }
 
 export interface WorkoutDay {

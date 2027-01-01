@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Model from "react-body-highlighter";
+import Model, { type IExerciseData } from "react-body-highlighter";
 import { cn } from "@/lib/utils";
 import { useTheme } from "next-themes";
 
@@ -36,7 +36,7 @@ export function MuscleSelector({ selectedMuscles, onSelectMuscle, className, typ
         .muscle-selector-container .rbh polygon:hover { fill: #fdba74 !important; }
       `}} />
       <Model
-        data={data}
+        data={data as IExerciseData[]}
         style={{ width: "100%", height: "100%", padding: "1rem" }}
         onClick={handleClick as any}
         highlightedColors={["#f97316", "#f97316"]} // Vibrant orange
