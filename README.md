@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# RepFlow: Your AI Fitness Coach
 
-## Getting Started
+RepFlow is a web app that creates personalized workout and diet plans with AI, then helps you follow them set by set.
 
-First, run the development server:
+**Live demo:** https://rep-flow-io7l.vercel.app
+
+## Features
+
+- **Personalized plans** based on your goal, fitness level, equipment, diet preference and injuries
+- **Diet plan** with meals, macros and meal swapping
+- **Guided workouts** with set tracking, rest timer and exercise instructions
+- **Video demonstrations** for exercises
+- **Target muscle mode** with an interactive front and back body map
+- **History and progress** pages for completed workouts
+- **PDF export** and voice narration of your plan
+- **Sign in** with Google or email and password
+
+## Tech stack
+
+| Area | Tools |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| UI | Tailwind CSS, shadcn/ui, Radix UI, Recharts |
+| State and forms | Zustand, React Hook Form, Zod |
+| Database | PostgreSQL with Prisma 7 |
+| Authentication | Auth.js (NextAuth v5) |
+| AI | Google Gemini through LangChain, with Pollinations as backup |
+| Hosting | Vercel |
+
+## Getting started
+
+### Requirements
+
+- Node.js 20.19+ or 22.12+
+- A PostgreSQL database
+- A [Gemini API key](https://aistudio.google.com/apikey)
+- A Google OAuth client (for Google sign-in)
+
+### Installation
+
+```bash
+git clone <your-repository-url>
+cd repflow
+npm install
+```
+
+### Environment variables
+
+Create a `.env` file in the project root:
+
+```env
+DATABASE_URL="postgresql://USER:PASSWORD@HOST/DATABASE?sslmode=verify-full"
+AUTH_SECRET="generate-with-npx-auth-secret"
+AUTH_GOOGLE_ID="your-google-client-id"
+AUTH_GOOGLE_SECRET="your-google-client-secret"
+GOOGLE_API_KEY="your-gemini-api-key"
+
+# Only for running a production build locally
+AUTH_TRUST_HOST=true
+```
+
+Never commit this file.
+
+### Set up the database
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+If the project has a `prisma/migrations` folder, use `npx prisma migrate deploy` instead of `db push`.
+
+### Run
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For Google sign-in, add this redirect URI to your OAuth client:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+http://localhost:3000/api/auth/callback/google
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Run the production build |
+| `npm run lint` | Check code with ESLint |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/
+  api/          API routes
+  dashboard/    Plan, target muscle, history, progress, settings
+  onboarding/   Fitness profile form
+  workout/      Active workout session
+components/     UI and feature components
+hooks/          Zustand stores
+lib/            Database, AI, types and validation
+prisma/         Database schema
+```
 
-## Deploy on Vercel
+## Main API routes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Route | Purpose |
+|---|---|
+| `/api/register` | Create an account |
+| `/api/generate-plan` | Generate a fitness plan |
+| `/api/fitness-plan`, `/api/fitness-plans` | Manage saved plans |
+| `/api/swap-meal` | Replace a meal |
+| `/api/video-search` | Find exercise videos |
+| `/api/workout-session/start`, `/finish` | Start and finish workouts |
+| `/api/workout-history`, `/api/stats` | History and statistics |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+1. Push the project to GitHub and import it into [Vercel](https://vercel.com/new).
+2. Add the environment variables above (`AUTH_TRUST_HOST` is not needed).
+3. Set the build script to `prisma generate && next build`.
+4. Add `https://YOUR-DOMAIN.vercel.app/api/auth/callback/google` to your Google OAuth redirect URIs.
+5. Deploy.
+
+## Disclaimer
+
+RepFlow's plans are AI-generated and are not medical or nutritional advice. If you have an injury or health condition, talk to a qualified professional before starting. Stop exercising if you feel pain, dizziness or shortness of breath that is unusual for you.
+
+## Privacy
+
+RepFlow uses profile details, such as name, age, goals and injuries, to generate plans. These are sent to the AI provider (Google Gemini, or Pollinations as backup).
